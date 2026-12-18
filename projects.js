@@ -1,0 +1,44 @@
+const projects=[
+ {name:"Kubernetes deployment",category:"Container orchestration",repo:"end-to-end-kubernetes-devops",tools:["Kubernetes","Helm","GitHub Actions"],art:"kube",description:"A Flask service with a Helm chart and a workflow that tests the rollout in a fresh Kubernetes cluster.",detail:"A passing Python test can’t tell me whether the application will start in Kubernetes. I added a second check. GitHub Actions builds a Docker image, loads it into a temporary kind cluster and installs the chart with Helm.",result:"The workflow then verifies the rollout and checks the app’s health. The repository also includes manifests for a local Minikube deployment and horizontal pod autoscaling."},
+ {name:"AWS infrastructure",category:"Infrastructure as code",repo:"aws-terraform-infrastructure",tools:["Terraform","AWS","Nginx"],art:"aws",description:"A Terraform configuration for a VPC with public and private subnets, an EC2 web server and private S3 storage.",detail:"I wanted to be able to rebuild the same network without repeating steps in the AWS console. I separated the VPC, routes, security groups, compute and storage into individual Terraform files.",result:"The public subnet routes traffic through an internet gateway. EC2 user data installs Nginx when the server starts, and the S3 bucket blocks public access."},
+ {name:"Monitoring & logging",category:"Observability",repo:"infrastucture-monitorng-stack",tools:["Prometheus","Grafana","Loki","Alloy"],art:"metric",description:"A local Grafana dashboard that brings Linux host metrics, system logs and alert rules into one place.",detail:"Node Exporter exposes Linux metrics for Prometheus. Alloy sends log entries to Loki. With both data sources in Grafana, I can compare a change in resource usage with what the system logged at that time.",result:"I configured four rules for CPU, memory, disk usage and exporter availability. The dashboard screenshot shows the lab in its normal state. Notification delivery is outside the scope of this project."},
+ {name:"Multi-tier web app",category:"Containers & networking",repo:"docker-compose-multi-tier-app",tools:["Docker Compose","Flask","PostgreSQL"],art:"compose",description:"Three containers handle incoming requests, run a Python app and keep a persistent count of visits.",detail:"Nginx accepts requests and proxies them to Flask. The app updates the visit count in PostgreSQL. Separate Docker networks let Flask speak to both services while keeping the database off the frontend network.",result:"A health check tells Compose when the database is ready. A named volume keeps the visit count when the database container is replaced."},
+ {name:"CI pipeline",category:"Build automation",repo:"aws-cicd-pipeline",tools:["GitHub Actions","Pytest","Docker"],art:"pipeline",description:"An automated test and image publishing workflow for a Python Flask app.",detail:"A push to GitHub triggers a job that installs dependencies and runs Pytest. If the tests pass, the workflow builds a Docker image and pushes it to Docker Hub using credentials stored in GitHub Secrets.",result:"The automated steps end at image publication. The repository documents EC2 as the intended destination for a later deployment step."}
+];
+const tech=["Linux","Python","Git","AWS","Terraform","Docker","Kubernetes","Helm","GitHub Actions","Prometheus","Grafana","Loki","Nginx","PostgreSQL"];
+const github='https://github.com/vihanga-py/';
+const tags=items=>items.map(label=>'<span>'+label+'</span>').join('');
+const svg=inside=>'<svg viewBox="0 0 800 484" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+inside+'</svg>';
+function cover(art) {
+ if(art==='metric')return '<img src="assets/metrics.jpeg" loading="lazy" width="2048" height="1050" alt="Grafana dashboard with CPU, memory, disk, uptime, server status and a CPU history graph">';
+ let cube=(x,y,w=1)=>`<g transform="translate(${x} ${y}) scale(${w})" stroke="#182549" stroke-width="1.6" stroke-linejoin="round">
+ <path d="M0 -48 82 -6 0 36 -82 -6Z" fill="#fafcff"/><path d="M-82 -6 0 36V112L-82 70Z" fill="#dce9ff"/><path d="M82 -6 0 36V112L82 70Z" fill="#96baff"/>
+ <path d="M-69 14 -14 42M-69 23 -14 51M-69 32 -14 60" opacity=".75"/>
+ <circle cx="68" cy="60" r="4" fill="#c9ff13"/><circle cx="55" cy="67" r="4" fill="#c9ff13"/></g>`;
+ if(art==='kube'){
+ const spokes=Array.from({length:7},(_,i)=>`<g transform="rotate(${360*i/7})"><path d="M-7 -8 -3 -72Q0 -82 3 -72L7 -8Z" fill="white"/></g>`).join('');
+ return svg(`<rect width="800" height="484" fill="#1c4df6"/>
+ <g stroke="#90b0ff" stroke-width=".7" opacity=".3">${Array.from({length:19},(_,i)=>`<path d="M${i*84-880} 0l960 484M${i*84-80} 0l-960 484"/>`).join('')}</g>
+ <g fill="white"><text x="42" y="60" font-family="Plex, monospace" font-size="16" letter-spacing="2">KUBERNETES / HELM</text>
+ <text x="39" y="210" font-family="DM, sans-serif" font-size="74" font-weight="800" letter-spacing="-5">Cluster</text><text x="39" y="280" font-family="DM, sans-serif" font-size="74" font-weight="800" letter-spacing="-5">rollout.</text>
+ <text x="44" y="431" font-size="18" font-family="Plex,monospace">$ helm upgrade --install</text></g>
+ <path stroke="#c6ff08" stroke-width="3" fill="none" d="M310 311l120-61 131 67 150-76 M568 323v97l194 99M568 376l-78 41-97-49"/>
+ <g fill="#c6ff08"><circle cx="310" cy="311" r="6"/><circle cx="393" cy="368" r="6"/></g>
+ ${cube(570,131)}${cube(477,186)}${cube(664,186)}${cube(570,241)}
+ <g transform="translate(570 157)"><path d="M0-100 78-62 98 22 43 90 -43 90 -98 22 -78-62Z" stroke="white" stroke-width="4" fill="#163ec9" stroke-linejoin="round"/><circle r="53" stroke="white" stroke-width="10" fill="none"/>${spokes}<circle r="10" fill="#123cc6"/></g>`);
+ }
+ if(art==='aws')return svg(`<rect width="800" height="484" fill="#f8dfbd"/><g opacity=".22">${Array.from({length:17},(_,i)=>`<path d="M0 ${i*32}H800M${i*50} 0V484" stroke="#ba8243"/>`).join('')}</g>
+ <g font-family="DM,sans-serif" fill="#301f16" font-weight="800" letter-spacing="-5" font-size="77"><text x="45" y="118">AWS</text><text x="45" y="192">Network.</text></g>
+ <rect x="426" y="62" width="324" height="356" rx="20" fill="#fff6e2" stroke="#94541c" stroke-width="2" stroke-dasharray="7 5"/>
+ <g font-family="Plex, monospace" font-size="21" fill="#402411"><text x="457" y="105">VPC  10.0.0.0/16</text>
+ <path d="M213 350H588V164" stroke="#bd5417" stroke-width="4" fill="none"/>
+ <rect x="464" y="142" width="248" height="118" rx="8" fill="#fa7229"/><text x="486" y="181">Public subnet</text><text x="486" y="227" font-weight="bold">EC2 / Nginx</text>
+ <rect x="464" y="299" width="248" height="82" rx="8" fill="#2f241e"/><text x="491" y="348" fill="white">Private subnet</text>
+ <g transform="translate(52 288)" fill="#fa7229" stroke="#432613" stroke-width="1.8"><path d="m0 0 50 27v56L0 56zm58 31 50 27v56L58 87zm58 27 50-27v56l-50 27zm-58 38 50 27v56L58 152Z" transform="scale(.8)"/></g><circle cx="213" cy="350" r="9" fill="#bd5417"/></g>`);
+ if(art==='compose')return svg(`<rect width="800" height="484" fill="#b6dace"/>
+ <circle cx="615" cy="220" r="290" stroke="#6ba99b" fill="none"/><circle cx="615" cy="220" r="227" stroke="#6ba99b" fill="none"/>
+ <g fill="#062e28" font-family="DM, sans-serif" font-size="77" letter-spacing="-5" font-weight="800"><text x="44" y="173">Docker</text><text x="44" y="246">Compose</text></g>
+ <text x="50" y="406" font-family="Plex,monospace" fill="#062e28" font-size="19">3 SERVICES / 2 NETWORKS</text>
+ ${['#1f4c45','#418474','#fcfff6'].map((color,i)=>`<g transform="translate(580 ${315-i*94})"><path d="M-148 0 0 64 148 0V50L0 114 -148 50Z" fill="#112d29" stroke="#b6dace" stroke-width="2"/><path d="M-148 0 0 -64 148 0 0 64Z" fill="${color}" stroke="#112d29" stroke-width="2"/><text transform="translate(-132 36) skewY(23)" fill="#fff" font-size="19" font-family="Plex,monospace">${['PostgreSQL','Flask','Nginx'][i]}</text><circle cx="121" cy="35" r="6" fill="#c5ff24"/></g>`).join('')}`);
+ return svg(`<rect width="800" height="484" fill="#24212d"/><g fill="white" font-family="Plex,monospace"><text x="55" y="82" font-size="20" fill="#caafff">.github/workflows/cicd.yml</text><text x="49" y="174" font-size="72" font-family="DM,sans-serif" font-weight="800" letter-spacing="-4">Build &amp; push</text><path stroke="#866fa8" stroke-width="4" d="M86 292H693"/>${['Pytest','Build','Publish'].map((label,i)=>`<g transform="translate(${54+i*242} 250)"><rect width="210" height="84" rx="17" stroke="#9172b7" fill="#383044" stroke-width="2"/><circle cx="42" cy="42" r="17" fill="#c1ff6d"/><path d="m34 41 6 7 11-13" fill="none" stroke="black" stroke-width="4"/><text x="75" y="51" font-size="26">${label}</text></g>`).join('')}<text x="56" y="408" font-size="18" fill="#caafff">GITHUB ACTIONS  /  DOCKER HUB</text></g>`);
+}

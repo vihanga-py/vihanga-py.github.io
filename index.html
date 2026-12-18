@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ef">
+<title>Vihanga Gunarathna — Cloud &amp; DevOps Engineering</title>
+<meta name="description" content="Personal DevOps projects by Vihanga Gunarathna, a computer science undergraduate in Sri Lanka. Explore Kubernetes deployments, AWS infrastructure, CI pipelines and monitoring.">
+<link rel="icon" href="assets/vg.svg">
+<link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/dmserifdisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="projects.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.74 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.14v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol></svg>
+<header><div class="wrap bar">
+  <a href="#top" class="brand">Vihanga Gunarathna<small>DevOps portfolio</small></a>
+  <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#journey">Journey</a></nav>
+  <a href="#contact" class="pill compact">Connect</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="heroText">
+   <h1 id="headline"><span>Cloud &amp;</span> <em>DevOps</em> <span class="line">Engineering.</span></h1>
+   <p>I’m Vihanga, a computer science undergraduate in Sri Lanka. I build cloud infrastructure and automate software deployments.</p>
+   <div class="actions"><a class="pill" href="#work">View selected work</a><a class="pill outline" href="https://github.com/vihanga-py" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+  </div>
+ <div class="footline micro"><a href="#about">Scroll to explore</a><div class="mouse" aria-hidden="true"></div></div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="belt"><span>AWS <b>✳</b> Terraform <b>✳</b> Kubernetes <b>✳</b> GitHub Actions <b>✳</b> Docker <b>✳</b> Prometheus <b>✳</b> Grafana <b>✳</b> Helm <b>✳</b> Linux <b>✳</b></span></div></div>
+<section class="wrap section about reveal" id="about">
+ <div><div class="micro">// About me</div><h2>Behind the<br><em>deployments.</em></h2></div>
+ <div class="bio"><p>I study computer science at SLIIT. My DevOps projects explore what happens between pushing a change to GitHub and seeing it run on a server.</p>
+ <p>In my personal projects, I use a small Flask app to explore that process. I’ve packaged it in Docker, deployed it to Kubernetes and written checks to catch problems during a rollout.</p>
+ <dl><div><dt>Base</dt><dd>Sri Lanka</dd></div><div><dt>Education</dt><dd>BSc (Hons) Computer Science</dd></div><div><dt>Focus</dt><dd>Cloud &amp; DevOps</dd></div></dl></div>
+</section>
+<section class="wrap section" id="work">
+ <div class="sectionIntro reveal"><div><div class="micro">// Selected work</div><h2>Things I’ve <em>built.</em></h2></div><p>Explore the architecture, decisions and source code behind my personal projects.</p></div>
+ <div class="gallery" id="projects"></div>
+ <noscript><a href="https://github.com/vihanga-py?tab=repositories">Browse all projects on GitHub</a></noscript>
+</section>
+<section class="wrap section" id="expertise">
+ <div class="reveal"><div class="micro">// Skills &amp; tools</div><h2>Areas of <em>expertise.</em></h2></div>
+ <div class="skills">
+ <details open><summary>Cloud infrastructure</summary><p>I use Terraform to describe how an AWS network fits together, from subnet routing and security groups to EC2 instances and private S3 storage.</p></details>
+ <details><summary>Containers &amp; orchestration</summary><p>I package Flask services with Docker, connect them to PostgreSQL with Compose and use Helm to manage Kubernetes deployments, health probes and scaling rules.</p></details>
+ <details><summary>CI/CD &amp; automation</summary><p>I use GitHub Actions and Pytest to test changes, build container images and check that a Helm release can run in a temporary Kubernetes cluster.</p></details>
+ <details><summary>Monitoring &amp; logging</summary><p>I collect host metrics with Node Exporter and Prometheus. Grafana brings those metrics together with logs collected by Alloy and stored in Loki.</p></details>
+ </div>
+ <div class="toolkit"><div class="micro">// Tools I use</div><div class="tags" id="tools"></div></div>
+</section>
+<section class="wrap section" id="journey">
+ <div class="reveal"><div class="micro">// Learning through projects</div><h2>Journey &amp; <em>milestones.</em></h2></div>
+ <ol class="timeline">
+ <li class="reveal"><time datetime="2026-12-08">8 December 2026</time><h3>Testing a Kubernetes rollout</h3><p>I added a deployment test that creates a fresh cluster in GitHub Actions, installs a Helm chart and checks the application’s health.</p></li>
+ <li class="reveal"><time datetime="2026-12-06">6 December 2026</time><h3>Bringing logs and metrics together</h3><p>I built a Grafana dashboard for CPU, memory, disk usage and uptime, then added logs and four alert rules.</p></li>
+ <li class="reveal"><time datetime="2026-12-05">5 December 2026</time><h3>Defining an AWS network in code</h3><p>I used Terraform to define public and private subnets, an EC2 web server and a private S3 bucket.</p></li>
+ <li class="reveal"><time datetime="2026-11-29">29 November 2026</time><h3>Connecting three containers</h3><p>I put Nginx in front of a Flask app and connected it to PostgreSQL. A Docker volume keeps the visit count intact when the database container is replaced.</p></li>
+ </ol>
+</section>
+<div class="statement"><p class="reveal">Start with an empty<br>cluster<span>.</span> <em>Deploy again.</em></p></div>
+</main>
+<footer id="contact"><div class="wrap">
+ <div class="endgrid"><div><div class="micro">// Connect</div><h2>Follow the<br><em>builds.</em></h2><a class="pill green" href="https://github.com/vihanga-py" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Visit my GitHub</a></div>
+ <dl><div><dt>GitHub</dt><dd><a href="https://github.com/vihanga-py">@vihanga-py</a></dd></div><div><dt>Local time · Sri Lanka</dt><dd><time id="clock">UTC+05:30</time></dd></div></dl></div>
+ <div class="signature micro"><strong>Vihanga Gunarathna</strong><span>© 2026</span><a href="#top">Back to top</a></div>
+</div></footer>
+<dialog aria-labelledby="project-title"><div class="modal"><button class="close" aria-label="Close project">×</button><div id="story"></div></div></dialog>
+<div id="pointer" aria-hidden="true"></div>
+</body></html>
